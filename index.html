@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mersin Hava Durumu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <h1>Mersin Hava Durumu</h1>
+
+    <section id="weather-card" class="card">
+      <div id="location">Mersin, Türkiye</div>
+      <div id="updated">Güncelleniyor...</div>
+
+      <div class="current-row">
+        <div class="big">
+          <div id="temperature">-- °C</div>
+          <div id="description">--</div>
+        </div>
+        <div class="small">
+          <div>Rüzgâr: <span id="windspeed">-- m/s</span></div>
+          <div>Nem: <span id="humidity">-- %</span></div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="hourly">Saatlik (24s)</button>
+        <button class="tab-btn" data-tab="daily">Günlük (7g)</button>
+        <button class="tab-btn" data-tab="weekly">Haftalık Özet</button>
+      </div>
+
+      <div class="tab-content" id="hourly">
+        <canvas id="hourly-canvas" width="600" height="160"></canvas>
+        <div id="hourly-list" class="list"></div>
+      </div>
+
+      <div class="tab-content hidden" id="daily">
+        <div id="daily-cards" class="cards"></div>
+      </div>
+
+      <div class="tab-content hidden" id="weekly">
+        <div id="weekly-summary" class="cards"></div>
+      </div>
+
+      <div id="error" class="error" hidden></div>
+      <div class="controls">
+        <button id="refresh">Şimdi Güncelle</button>
+        <small class="muted">Veri kaynağı: Open-Meteo (ücretsiz, API anahtarı gerektirmez)</small>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
